@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile.dev
+    platform: linux/x86_64
+    volumes:
+      - .:/rails:cached
+    ports:
+      - "3000:3000"
