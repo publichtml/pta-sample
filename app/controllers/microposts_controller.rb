@@ -13,10 +13,12 @@ class MicropostsController < ApplicationController
   # GET /microposts/new
   def new
     @micropost = Micropost.new
+    @categories = Category.all
   end
 
   # GET /microposts/1/edit
   def edit
+    @categories = Category.all
   end
 
   # POST /microposts or /microposts.json
@@ -28,6 +30,7 @@ class MicropostsController < ApplicationController
         format.html { redirect_to @micropost, notice: "Micropost was successfully created." }
         format.json { render :show, status: :created, location: @micropost }
       else
+        @categories = Category.all
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @micropost.errors, status: :unprocessable_entity }
       end
@@ -41,6 +44,7 @@ class MicropostsController < ApplicationController
         format.html { redirect_to @micropost, notice: "Micropost was successfully updated.", status: :see_other }
         format.json { render :show, status: :ok, location: @micropost }
       else
+        @categories = Category.all
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @micropost.errors, status: :unprocessable_entity }
       end
