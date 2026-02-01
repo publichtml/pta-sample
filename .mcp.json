@@ -4,8 +4,13 @@
       "command": "npx",
       "args": [
         "playwright",
-        "run-test-mcp-server"
-      ]
+        "run-test-mcp-server",
+        "-c",
+        "playwright.config.ts"
+      ],
+      "env": {
+        "NODE_ENV": "test"
+      }
     }
   }
 }
