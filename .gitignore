@@ -33,3 +33,11 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+# Node.js dependencies
+/node_modules
+
+# Playwright
+/playwright-report/
+/playwright/.cache/
+/test-results/
+
